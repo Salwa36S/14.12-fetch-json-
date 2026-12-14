@@ -16,3 +16,27 @@ const urls = [
 ];
 
 // your code
+async function load(url){
+  try{
+  const resp = await fetch(url)
+  if(!resp.ok){
+    throw new Error ("HTTP error ")
+  }
+  return await resp.json()
+}catch(e){
+  return null
+
+  }
+
+}
+async function main(){
+  for(const url of urls){
+    const data = await load(url)
+    if(data !== null){
+      console.log("Loaded")
+    }else{
+       console.log("Failed")
+    }
+  }
+}
+main()
