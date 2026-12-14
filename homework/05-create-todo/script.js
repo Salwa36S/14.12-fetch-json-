@@ -12,3 +12,15 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function main(){
+    const res = await fetch(API+"/todos" ,{
+        method:"post",
+        headers:{"Content-Type" : "application/json"},
+        body:JSON.stringify({ title: "Buy milk", completed: false, userId: 1 })
+    })
+const todos =await res.json()
+    console.log(res.status)
+    console.log(todos.title)
+    console.log(todos.userId)
+}
+main()
